@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPortal | Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">✦</div>
+      <div class="logo-text">Smart<span>Portal</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="index.html" class="nav-item"><span class="nav-icon">🏠</span> Portfolio</a>
+      <a href="todo.html" class="nav-item"><span class="nav-icon">✅</span> Task Manager</a>
+      <a href="quiz.html" class="nav-item active"><span class="nav-icon">🧠</span> Quiz</a>
+      <a href="shop.html" class="nav-item"><span class="nav-icon">🛒</span> Shop</a>
+      <a href="index.html#contact" class="nav-item"><span class="nav-icon">📬</span> Contact</a>
+      <span class="nav-section-label">Account</span>
+      <a href="login.html" class="nav-item sign-in-btn"><span class="nav-icon">🔐</span> Sign In</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">VA</div>
+        <div class="user-info">
+          <div class="user-name">Vaibhav Aggarwal</div>
+          <div class="user-role">Haridwar, Uttarakhand</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-icon-btn mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="topbar-title">Web Dev Quiz</div>
+          <div class="topbar-sub">Test your HTML, CSS & JavaScript knowledge</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <span>🔍</span>
+          <input type="text" placeholder="Search..." />
+        </div>
+        <div class="notif-wrap" style="position:relative">
+          <button class="topbar-icon-btn" id="notif-btn" onclick="toggleNotifications()">🔔<span class="notif-dot"></span></button>
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-panel-header"><span>Notifications <span class="notif-count-badge" id="notif-count">2</span></span><button onclick="markAllRead()">Mark all read</button></div>
+            <div class="notif-list" id="notif-list"></div>
+          </div>
+        </div>
+        <a href="login.html" class="btn-primary sign-in-btn" style="padding:.5rem 1.1rem;font-size:.82rem;display:flex;align-items:center;gap:.4rem">Sign In</a>
+        <div class="profile-btn-wrap" style="display:none;position:relative">
+          <button class="profile-avatar-btn" onclick="toggleProfileMenu()"><img src="vaibhav.jpeg" alt="Vaibhav" class="topbar-avatar" /></button>
+          <div class="profile-dropdown" id="profile-menu">
+            <div class="profile-dropdown-header"><img src="vaibhav.jpeg" alt="Vaibhav" class="profile-dd-img" /><div><div class="profile-dd-name">Vaibhav Aggarwal</div><div class="profile-dd-role">CSE · Sem 2 · Amrita</div></div></div>
+            <div class="profile-dropdown-links"><a href="index.html" class="profile-dd-link">🏠 Portfolio</a><a href="todo.html" class="profile-dd-link">✅ Tasks</a><a href="quiz.html" class="profile-dd-link">🧠 Quiz</a></div>
+            <button class="profile-dd-signout" onclick="signOut()">🚪 Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-tag">Knowledge Check</div>
+        <div class="page-header-row">
+          <h2>Web Dev <span class="accent">Quiz</span></h2>
+        </div>
+        <p>Test your understanding of HTML, CSS & JavaScript</p>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Aside -->
+        <div class="quiz-aside-panel">
+          <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&q=80&fit=crop" alt="quiz" class="quiz-aside-img" />
+          <div class="card quiz-info-card">
+            <h3>Quiz Info</h3>
+            <div class="quiz-info-item">📝 <span>10 Questions</span></div>
+            <div class="quiz-info-item">⏱️ <span>No Time Limit</span></div>
+            <div class="quiz-info-item">🎯 <span>Multiple Choice</span></div>
+            <div class="quiz-info-item">✅ <span>Instant Feedback</span></div>
+          </div>
+          <div class="card quiz-progress-card">
+            <div class="qp-label">
+              <span>Question <span id="q-current">1</span> of <span id="q-total">10</span></span>
+              <span id="q-score-live">Score: 0</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Quiz -->
+        <div class="quiz-main-panel">
+          <!-- Start Screen -->
+          <div id="quiz-start" class="card quiz-card quiz-start-screen">
+            <div class="start-icon">🧠</div>
+            <h2>Ready to test your knowledge?</h2>
+            <p>This quiz covers HTML5, CSS3, and JavaScript fundamentals. Answer all 10 questions and see how you score!</p>
+            <button class="btn-primary" onclick="startQuiz()">Start Quiz →</button>
+          </div>
+
+          <!-- Question Screen -->
+          <div id="quiz-question" class="card quiz-card" style="display:none">
+            <div class="question-header">
+              <div class="q-category" id="q-category">HTML</div>
+              <div class="q-number">Question <span id="q-num">1</span></div>
+            </div>
+            <h2 class="question-text" id="q-text"></h2>
+            <div class="options-grid" id="options-grid"></div>
+            <div class="quiz-feedback" id="quiz-feedback" style="display:none"></div>
+            <button class="btn-primary quiz-next-btn" id="next-btn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+          </div>
+
+          <!-- Result Screen -->
+          <div id="quiz-result" class="card quiz-card quiz-result-screen" style="display:none">
+            <div class="result-circle" id="result-circle">
+              <span id="result-score">0</span>
+              <small>/10</small>
+            </div>
+            <h2 id="result-title"></h2>
+            <p id="result-desc"></p>
+            <div class="result-breakdown" id="result-breakdown"></div>
+            <button class="btn-primary" onclick="restartQuiz()">Try Again →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">✦ SmartPortal</div>
+        <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+        <div class="footer-nav">
+          <a href="index.html">Portfolio</a>
+          <a href="todo.html">To-Do</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="shop.html">Shop</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

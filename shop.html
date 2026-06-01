@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPortal | Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">✦</div>
+      <div class="logo-text">Smart<span>Portal</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="index.html" class="nav-item"><span class="nav-icon">🏠</span> Portfolio</a>
+      <a href="todo.html" class="nav-item"><span class="nav-icon">✅</span> Task Manager</a>
+      <a href="quiz.html" class="nav-item"><span class="nav-icon">🧠</span> Quiz</a>
+      <a href="shop.html" class="nav-item active"><span class="nav-icon">🛒</span> Shop</a>
+      <a href="index.html#contact" class="nav-item"><span class="nav-icon">📬</span> Contact</a>
+      <span class="nav-section-label">Account</span>
+      <a href="login.html" class="nav-item sign-in-btn"><span class="nav-icon">🔐</span> Sign In</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">VA</div>
+        <div class="user-info">
+          <div class="user-name">Vaibhav Aggarwal</div>
+          <div class="user-role">Haridwar, Uttarakhand</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeLogin()">✕</button>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your SmartPortal account</p>
+      <form onsubmit="doLogin(event)">
+        <div class="form-group" style="margin-bottom:.9rem">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group" style="margin-bottom:.6rem">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" required />
+        </div>
+        <div class="login-err" id="login-err"></div>
+        <button type="submit" class="btn-primary full-width">Sign In</button>
+      </form>
+      <p class="login-note">Demo: any email + password ≥ 6 chars</p>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar — Pro -->
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <h3>🛒 Your Cart</h3>
+        <span class="cart-header-count" id="cart-header-count">0 items</span>
+      </div>
+      <button onclick="toggleCart()" title="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty-state">
+        <div class="cart-empty-icon">🛒</div>
+        <div class="cart-empty-title">Your cart is empty</div>
+        <div class="cart-empty-sub">Add some products to get started!</div>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none"></div>
+  </div>
+  <div class="overlay-bg" id="overlay-bg" onclick="toggleCart()"></div>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-icon-btn mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="topbar-title">Student Shop</div>
+          <div class="topbar-sub">Tools and resources for students</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <span>🔍</span>
+          <input type="text" placeholder="Search products..." id="search-input" oninput="filterProducts()" />
+        </div>
+        <div class="topbar-icon-btn" onclick="toggleCart()" style="position:relative">
+          🛒
+          <span class="notif-dot" id="cart-badge-dot" style="background:var(--blue-primary)"></span>
+        </div>
+        <div class="cart-badge-topbar" style="background:var(--blue-primary);color:#fff;border-radius:999px;padding:.35rem .7rem;font-size:.78rem;font-weight:700;cursor:pointer" onclick="toggleCart()">Cart <span id="cart-badge">0</span></div>
+        <div class="notif-wrap" style="position:relative">
+          <button class="topbar-icon-btn" id="notif-btn" onclick="toggleNotifications()">🔔<span class="notif-dot"></span></button>
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-panel-header"><span>Notifications <span class="notif-count-badge" id="notif-count">2</span></span><button onclick="markAllRead()">Mark all read</button></div>
+            <div class="notif-list" id="notif-list"></div>
+          </div>
+        </div>
+        <button class="btn-ghost sign-in-btn" onclick="openLogin()" style="padding:.5rem 1rem;font-size:.82rem">🔐 Sign In</button>
+        <div class="profile-btn-wrap" style="display:none;position:relative">
+          <button class="profile-avatar-btn" onclick="toggleProfileMenu()"><img src="vaibhav.jpeg" alt="Vaibhav" class="topbar-avatar" /></button>
+          <div class="profile-dropdown" id="profile-menu">
+            <div class="profile-dropdown-header"><img src="vaibhav.jpeg" alt="Vaibhav" class="profile-dd-img" /><div><div class="profile-dd-name">Vaibhav Aggarwal</div><div class="profile-dd-role">CSE · Sem 2 · Amrita</div></div></div>
+            <div class="profile-dropdown-links"><a href="index.html" class="profile-dd-link">🏠 Portfolio</a><a href="todo.html" class="profile-dd-link">✅ Tasks</a><a href="shop.html" class="profile-dd-link">🛒 Shop</a></div>
+            <button class="profile-dd-signout" onclick="signOut()">🚪 Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-tag">E-Commerce</div>
+        <div class="page-header-row">
+          <h2>Student <span class="accent">Shop</span></h2>
+        </div>
+        <p>Handpicked tools and resources for students</p>
+      </div>
+
+      <div class="shop-filters">
+        <input type="text" id="search-input-2" placeholder="🔍 Search products..." oninput="filterProducts()" class="search-input" style="display:none" />
+        <div class="category-filters">
+          <button class="filter-btn active" onclick="setCat('all', this)">All</button>
+          <button class="filter-btn" onclick="setCat('books', this)">📚 Books</button>
+          <button class="filter-btn" onclick="setCat('tech', this)">💻 Tech</button>
+          <button class="filter-btn" onclick="setCat('stationery', this)">✏️ Stationery</button>
+          <button class="filter-btn" onclick="setCat('wellness', this)">🌿 Wellness</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+      <div class="toast" id="toast"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">✦ SmartPortal</div>
+        <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+        <div class="footer-nav">
+          <a href="index.html">Portfolio</a>
+          <a href="todo.html">To-Do</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="shop.html">Shop</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+<style>
+/* ═══════════════════════════════════════
+   PRO SHOP STYLES
+═══════════════════════════════════════ */
+
+/* Product card overrides */
+.products-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.2rem; }
+.pro-card { display:flex; flex-direction:column; cursor:default; }
+.pc-img-wrap {
+  position:relative; overflow:hidden; height:190px;
+  background: var(--bg-hover);
+}
+.pc-img-wrap .product-img {
+  width:100%; height:100%; object-fit:cover;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+}
+.pro-card:hover .product-img { transform: scale(1.08); }
+
+/* badge top-left */
+.pc-badge {
+  position:absolute; top:.65rem; left:.65rem;
+  padding:.22rem .6rem; border-radius:6px;
+  font-size:.58rem; font-weight:800; letter-spacing:.08em;
+  text-transform:uppercase; z-index:2;
+}
+.badge-gold   { background:#fef3c7; color:#b45309; }
+.badge-blue   { background:#dbeafe; color:#1d4ed8; }
+.badge-red    { background:#fee2e2; color:#dc2626; }
+.badge-orange { background:#ffedd5; color:#ea580c; }
+.badge-green  { background:#dcfce7; color:#16a34a; }
+
+/* discount top-right */
+.pc-discount-tag {
+  position:absolute; top:.65rem; right:.65rem;
+  background:#dc2626; color:#fff;
+  font-size:.62rem; font-weight:800; padding:.22rem .55rem;
+  border-radius:6px; z-index:2;
+}
+/* wishlist btn */
+.pc-wish-btn {
+  position:absolute; bottom:.65rem; right:.65rem;
+  background:rgba(255,255,255,.9); border:1px solid #e2e8f0;
+  border-radius:50%; width:32px; height:32px; cursor:pointer;
+  font-size:.85rem; display:flex; align-items:center; justify-content:center;
+  transition:all .2s; z-index:2; box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.pc-wish-btn:hover { transform:scale(1.15); background:#fff; }
+.pc-wish-btn.wished { background:#fee2e2; border-color:#fca5a5; }
+
+/* quick add overlay */
+.pc-quick-add {
+  position:absolute; inset:0; background:rgba(37,99,235,.72);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity .25s; cursor:pointer; z-index:1;
+}
+.pro-card:hover .pc-quick-add { opacity:1; }
+.pc-quick-add span {
+  color:#fff; font-weight:800; font-size:.9rem;
+  background:rgba(255,255,255,.2); padding:.5rem 1.2rem;
+  border-radius:999px; border:2px solid rgba(255,255,255,.5);
+  transition: background .2s;
+}
+.pc-quick-add:hover span { background:rgba(255,255,255,.35); }
+
+/* product body */
+.product-body { padding:1rem 1.1rem 1.1rem; flex:1; display:flex; flex-direction:column; gap:.35rem; }
+.pc-top-row { display:flex; align-items:center; justify-content:space-between; }
+.pc-stock { font-size:.62rem; font-weight:700; color:#10b981; }
+.product-desc { font-size:.76rem; color:var(--text-muted); line-height:1.55; flex:1;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* stars */
+.pc-rating-row { display:flex; align-items:center; gap:.3rem; margin-top:.1rem; }
+.pc-stars { display:flex; gap:.05rem; }
+.star { font-size:.78rem; }
+.star.full  { color:#f59e0b; }
+.star.half  { color:#f59e0b; opacity:.6; }
+.star.empty { color:#d1d5db; }
+.pc-rating-val { font-size:.75rem; font-weight:700; color:var(--text); }
+.pc-reviews { font-size:.7rem; color:var(--text-muted); }
+
+/* prices + ATC */
+.pc-price-row { display:flex; align-items:center; justify-content:space-between; margin-top:.5rem; }
+.pc-prices { display:flex; flex-direction:column; }
+.product-price { font-family:'JetBrains Mono',monospace; font-size:1.02rem; font-weight:800; color:var(--blue-primary); line-height:1.2; }
+.pc-orig-price { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--text-light); text-decoration:line-through; }
+.pro-atc {
+  padding:.5rem 1rem; border-radius:9px; border:none; cursor:pointer;
+  background:var(--blue-primary); color:#fff;
+  font-size:.75rem; font-weight:700; transition:all .2s;
+  white-space:nowrap;
+}
+.pro-atc:hover { background:var(--blue-mid); transform:translateY(-1px); box-shadow:0 4px 12px rgba(37,99,235,.3); }
+.pro-atc.in-cart { background:#059669; }
+.pro-atc.in-cart:hover { background:#047857; }
+
+/* ═══════════════════════════════════════
+   PRO CART SIDEBAR
+═══════════════════════════════════════ */
+.cart-sidebar { width:380px !important; }
+.cart-header-count {
+  background:var(--blue-soft); color:var(--blue-primary);
+  border-radius:999px; padding:.15rem .6rem;
+  font-size:.68rem; font-weight:700;
+}
+
+/* empty state */
+.cart-empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3rem 1rem; text-align:center; height:100%; }
+.cart-empty-icon  { font-size:3.5rem; margin-bottom:.75rem; opacity:.4; }
+.cart-empty-title { font-family:'Syne',sans-serif; font-weight:800; color:var(--text); font-size:1rem; margin-bottom:.3rem; }
+.cart-empty-sub   { font-size:.8rem; color:var(--text-muted); }
+
+/* free shipping banner */
+.cart-ship-banner {
+  background:var(--bg-hover); border:1px solid var(--border);
+  border-radius:10px; padding:.7rem .9rem; margin-bottom:.5rem;
+}
+.cart-ship-banner.free { background:rgba(16,185,129,.08); border-color:rgba(16,185,129,.25); color:#059669; font-size:.78rem; font-weight:600; }
+.cart-ship-text { font-size:.75rem; color:var(--text-muted); margin-bottom:.45rem; }
+.cart-ship-text strong { color:var(--text); }
+.cart-ship-bar { height:5px; background:var(--border); border-radius:999px; overflow:hidden; }
+.cart-ship-fill { height:100%; background:linear-gradient(90deg,#2563eb,#10b981); border-radius:999px; transition:width .4s ease; }
+
+/* cart item pro */
+.pro-cart-item {
+  display:flex; align-items:flex-start; gap:.75rem;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:12px; padding:.75rem; transition:all .2s;
+}
+.pro-cart-item:hover { border-color:var(--blue-mid); }
+.cart-item-thumb {
+  width:54px; height:54px; border-radius:9px; overflow:hidden; flex-shrink:0;
+  background:var(--bg-hover);
+}
+.cart-item-thumb img { width:100%; height:100%; object-fit:cover; }
+.cart-item-details { flex:1; min-width:0; }
+.cart-item-name { font-size:.8rem; font-weight:700; color:var(--text); line-height:1.3;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cart-item-cat  { font-size:.67rem; color:var(--text-muted); text-transform:capitalize; margin-top:.1rem; }
+.cart-item-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:.5rem; }
+
+/* qty controls */
+.cart-qty-ctrl { display:flex; align-items:center; gap:0; border:1.5px solid var(--border); border-radius:8px; overflow:hidden; }
+.cqty-btn {
+  width:26px; height:26px; border:none; background:var(--bg-hover);
+  cursor:pointer; color:var(--text); font-size:1rem; font-weight:700;
+  transition:background .15s; display:flex; align-items:center; justify-content:center;
+}
+.cqty-btn:hover { background:var(--blue-soft); color:var(--blue-primary); }
+.cqty-val { padding:0 .55rem; font-size:.8rem; font-weight:700; color:var(--text); min-width:20px; text-align:center; }
+
+.cart-item-price { font-family:'JetBrains Mono',monospace; font-size:.82rem; font-weight:800; color:var(--blue-primary); }
+.pro-remove {
+  background:none; border:none; cursor:pointer; color:var(--text-light);
+  font-size:.75rem; padding:.25rem; border-radius:6px; transition:all .15s;
+  flex-shrink:0; margin-top:-.1rem;
+}
+.pro-remove:hover { background:var(--red-bg); color:var(--red); }
+
+/* cart footer */
+.cart-summary { display:flex; flex-direction:column; gap:.5rem; margin-bottom:.85rem; }
+.cart-summary-row { display:flex; justify-content:space-between; align-items:center; font-size:.82rem; color:var(--text-muted); }
+.total-row { border-top:1.5px solid var(--border); padding-top:.5rem; margin-top:.1rem; }
+.total-row span { font-family:'Syne',sans-serif; font-weight:800; color:var(--text); font-size:.9rem; }
+#cart-total { font-family:'JetBrains Mono',monospace; font-size:1.1rem; font-weight:800;
+  background:linear-gradient(135deg,var(--blue-primary),#059669);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.checkout-pro-btn {
+  padding:.88rem; font-size:.9rem; font-weight:800;
+  border-radius:12px; letter-spacing:-.01em;
+  box-shadow:0 6px 24px rgba(37,99,235,.28);
+  transition:all .2s !important;
+}
+.checkout-pro-btn:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(37,99,235,.38) !important; }
+.cart-clear-btn {
+  width:100%; margin-top:.5rem; background:none; border:none;
+  color:var(--text-light); font-size:.72rem; cursor:pointer; transition:color .2s;
+  padding:.3rem;
+}
+.cart-clear-btn:hover { color:var(--red); }
+
+/* shop filter row */
+.shop-filters { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; margin-bottom:1.5rem; }
+.category-filters { display:flex; gap:.45rem; flex-wrap:wrap; }
+.filter-btn {
+  padding:.45rem 1rem; border-radius:999px; border:1.5px solid var(--border);
+  background:var(--bg-card); font-size:.78rem; font-weight:600; cursor:pointer;
+  color:var(--text-muted); transition:all .2s;
+}
+.filter-btn:hover { border-color:var(--blue-primary); color:var(--blue-primary); }
+.filter-btn.active { background:var(--blue-primary); color:#fff; border-color:var(--blue-primary); }
+.shop-results-count { font-size:.78rem; color:var(--text-muted); }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // patch topbar search
+  const topSearch = document.querySelector('.topbar-search input');
+  if (topSearch) {
+    topSearch.addEventListener('input', () => {
+      const si = document.getElementById('search-input');
+      if (si) { si.value = topSearch.value; filterProducts(); }
+    });
+  }
+  // update cart header count whenever cart renders
+  const origRender = window.renderCart;
+  if (origRender) {
+    window.renderCart = function() {
+      origRender.call(this);
+      const qty = (cart || []).reduce((s,c) => s + (c.qty||1), 0);
+      const hc = document.getElementById('cart-header-count');
+      if (hc) hc.textContent = qty + (qty === 1 ? ' item' : ' items');
+    };
+  }
+});
+</script>
+<script src="script.js"></script>
+</body>
+</html>
